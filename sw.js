@@ -2,7 +2,7 @@
 // 1. au lancement, version.json est demandé au serveur : une version plus récente que la copie gardée est reçue et jouée tout de suite ;
 // 2. sans réseau, ou si le serveur tarde, la copie gardée s'ouvre ;
 // 3. une copie n'est gardée que complète et vérifiée (SHA-256), et c'est seulement alors que l'ancienne est supprimée.
-const V = '1.6.10-c7098540a1', JEU = '0666ca0532', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
+const V = '1.6.11-d2eae64d21', JEU = '9a441064e2', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
 const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
 const chemin = u => u.href.slice(ICI.length).split(/[?#]/)[0];
 
