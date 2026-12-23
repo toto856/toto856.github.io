@@ -1,0 +1,17 @@
+{
+  "name": "Grand Estuaire",
+  "short_name": "Grand Estuaire",
+  "description": "Construire une ville à hauteur de rue",
+  "lang": "fr",
+  "start_url": "./jouer/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d2330",
+  "theme_color": "#0d1b24",
+  "categories": ["games"],
+  "icons": [
+    { "src": "images/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
