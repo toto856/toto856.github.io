@@ -2,43 +2,99 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vos données, Grand Estuaire</title>
 <meta name="description" content="Règles de confidentialité de Grand Estuaire : ce que le jeu garde, où, combien de temps, et comment tout effacer.">
 <meta name="theme-color" content="#0d1b24">
 <link rel="icon" href="../images/icone-48.png">
+<link rel="preload" as="font" type="font/woff2" href="../polices/barlow-condensed-600.woff2" crossorigin>
 <style>
+/* le même décor que le menu du jeu : la ville derrière, les fenêtres devant */
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../polices/barlow-condensed-600.woff2) format('woff2')}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../polices/barlow-400.woff2) format('woff2')}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../polices/barlow-600.woff2) format('woff2')}
+:root{--encre:#eef2f0;--gris:#a9bbc2;--trait:rgba(163,182,190,.18);--jaune:#f3b229;--nuit:#1d1503;--fen:rgba(14,28,38,.94);color-scheme:dark}
 *{box-sizing:border-box}
-html{color-scheme:dark;-webkit-text-size-adjust:100%}
-body{margin:0;background:#0d1b24;color:#eef2f0;font:400 18px/1.6 Barlow,system-ui,sans-serif}
-main,header,footer{width:min(720px,100% - 40px);margin:0 auto}
-header{padding:28px 0 0}
-h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;margin:0;text-wrap:balance}
-h1{font-size:clamp(48px,9vw,84px);line-height:.95;letter-spacing:-.01em;margin:44px 0 18px}
-h2{font-size:30px;line-height:1.1;margin:48px 0 12px}
-p,ul{margin:0 0 14px}
-ul{padding-left:22px}
-li{margin:0 0 8px}
-a{color:inherit;text-decoration-color:#f3b229;text-decoration-thickness:2px;text-underline-offset:4px}
-:focus-visible{outline:3px solid #f3b229;outline-offset:3px;border-radius:4px}
-.gris{color:#a9bbc2}
-footer{margin-top:64px;padding:22px 0 48px;border-top:1px solid rgba(163,182,190,.2);color:#a9bbc2}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#0d1b24}
+body{margin:0;color:var(--encre);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+.ville{position:fixed;inset:0;z-index:-1;background:#0d2330;overflow:hidden}
+.ville img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.ville::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,32,.88) 0,rgba(8,22,32,.5) 34%,rgba(8,22,32,.22) 100%)}
+.tout{display:grid;gap:26px;width:min(1180px,100% - 32px);margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 0 max(40px,env(safe-area-inset-bottom))}
+.nom{display:inline-block;font:600 52px/.84 'Barlow Condensed',sans-serif;letter-spacing:-.015em;text-decoration:none;color:var(--encre)}
+.nom span{display:block}
+.nom span+span{color:var(--jaune);padding-left:.52em}
+nav{display:none}
+main{display:grid;gap:14px;min-width:0}
+.fen{background:var(--fen);border-radius:12px;padding:20px 22px 22px;box-shadow:0 10px 34px rgba(0,0,0,.28);scroll-margin-top:16px;min-width:0}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,60px);line-height:.95;letter-spacing:-.01em}
+h2{display:flex;align-items:center;gap:11px;font-size:28px;line-height:1.1;margin:0 0 12px}
+h3{font-size:21px;line-height:1.2;margin:18px 0 4px}
+.ic{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2 .ic{color:var(--jaune)}
+p,ul,ol,dl{margin:0 0 12px;max-width:66ch}
+.fen>:last-child,details>:last-child{margin-bottom:0}
+ul,ol{padding-left:22px}
+li{margin:0 0 5px}
+li::marker{color:var(--jaune)}
+a{color:inherit;text-decoration-color:var(--jaune);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:4px}
+.gris{color:var(--gris)}
+h1+.gris{margin:10px 0 12px;font-size:19px;line-height:1.4}
+.prix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;max-width:none}
+.prix div{padding:14px 18px 15px;border:1px solid var(--trait);border-radius:10px;background:rgba(255,255,255,.05)}
+.prix dt{color:var(--gris)}
+.prix dd{margin:0}
+.prix b{display:block;font:600 44px/1.05 'Barlow Condensed',sans-serif;color:var(--jaune);white-space:nowrap}
+.fiche{display:grid;grid-template-columns:auto 1fr;gap:7px 20px;max-width:none}
+.fiche dt{color:var(--gris)}
+.fiche dd{margin:0;overflow-wrap:anywhere}
+.bouton{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:11px 22px;border-radius:8px;background:var(--jaune);color:var(--nuit);font-weight:600;text-decoration:none}
+.bouton:hover{filter:brightness(1.08)}
+details{margin:14px 0 0;border-top:1px solid var(--trait);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';flex:none;width:8px;height:8px;border:solid var(--jaune);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}
+details[open]>summary::before{transform:rotate(45deg)}
+details>p,details>ul{font-size:16px;color:#cbd7db}
+details[open]>summary{margin-bottom:10px}
+mark{background:rgba(243,178,41,.16);color:var(--jaune);border:1px dashed rgba(243,178,41,.6);border-radius:5px;padding:0 7px}
+footer{color:var(--encre);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+footer p{margin:4px 0 0}
+@media (min-width:900px){
+  .tout{grid-template-columns:250px minmax(0,1fr);gap:44px;padding-top:44px}
+  .cote{position:sticky;top:44px;align-self:start}
+  .nom{font-size:68px}
+  nav{display:grid;gap:2px;margin:34px 0 0 -12px}
+  nav a{display:flex;align-items:center;gap:13px;min-height:44px;padding:6px 12px;border-radius:8px;font:600 21px/1.15 'Barlow Condensed',sans-serif;color:#dbe4e6;text-decoration:none}
+  nav a:hover{background:rgba(255,255,255,.09);color:#fff}
+  .fen{padding:24px 28px 26px}
+}
+@media (max-width:420px){.fiche{grid-template-columns:1fr;gap:0}.fiche dd{margin-bottom:9px}.prix b{font-size:36px}.prix div{padding:12px 14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::before{transition:none}}
+@media print{.ville,nav,.bouton{display:none}html{background:#0d1b24}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fen{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><a href="../">Grand Estuaire</a></header>
+<div class="ville" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="../images/rives.webp"><img src="../images/rives.webp" alt=""></picture></div>
+<div class="tout">
+<div class="cote"><a class="nom" href="../" aria-label="Grand Estuaire, accueil"><span>Grand</span><span>Estuaire</span></a>
+<nav aria-label="Dans cette page"><a href="#sans-compte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>Sans compte</a><a href="#avec-un-compte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /></svg>Avec un compte</a><a href="#si-vous-achete"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></svg>Si vous achetez l’offre complète</a><a href="#qui-recoit-ces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Qui reçoit ces données</a><a href="#combien-de-tem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>Combien de temps</a><a href="#vos-droits"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>Vos droits</a><a href="#nous-ecrire"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>Nous écrire</a></nav></div>
 <main>
+<header class="fen">
 <h1>Vos données</h1>
 <p class="gris">Règles de confidentialité du jeu Grand Estuaire. Mises à jour le 23 décembre 2026.</p>
 <p>Le jeu se joue sans compte. La connexion est facultative. Le jeu n’a ni publicité, ni mesure d’audience, et vos données ne sont jamais vendues.</p>
+</header>
 
-<h2>Sans compte</h2>
+<section class="fen" id="sans-compte">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>Sans compte</h2>
 <p>Vos villes, vos réglages et votre pseudo restent sur votre appareil. Le jeu ne les envoie nulle part. Pour les effacer, supprimez vos villes dans le jeu, ou les données du site dans votre navigateur.</p>
+</section>
 
-<h2>Avec un compte</h2>
+<section class="fen" id="avec-un-compte">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /></svg>Avec un compte</h2>
 <p>Si vous choisissez de vous connecter, le jeu garde en ligne :</p>
 <ul>
 <li>votre adresse e-mail, pour vous reconnaître ;</li>
@@ -48,11 +104,15 @@ footer{margin-top:64px;padding:22px 0 48px;border-top:1px solid rgba(163,182,190
 <li>la date de vos connexions, l’adresse IP et le type de navigateur, pour la sécurité du compte.</li>
 </ul>
 <p>Le jeu ne voit jamais votre mot de passe Google ou Apple. Il n’a accès ni à vos e-mails, ni à vos contacts, ni à vos fichiers.</p>
+</section>
 
-<h2>Si vous achetez l’offre complète</h2>
+<section class="fen" id="si-vous-achete">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></svg>Si vous achetez l’offre complète</h2>
 <p>Le paiement se fait sur la page de SumUp. Le jeu ne reçoit jamais votre numéro de carte. Il garde seulement la référence de l’achat, la durée choisie, le montant, la date et l’état du paiement, pour ouvrir votre accès et tenir les comptes. Si vous renoncez à un achat, il garde aussi le nom et l’adresse e-mail que vous donnez, avec la date de votre demande.</p>
+</section>
 
-<h2>Qui reçoit ces données</h2>
+<section class="fen" id="qui-recoit-ces">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Qui reçoit ces données</h2>
 <ul>
 <li>Supabase garde les comptes et les villes, sur des serveurs à Paris.</li>
 <li>GitHub héberge ce site. Comme tout hébergeur, il reçoit l’adresse IP des visiteurs.</li>
@@ -60,17 +120,29 @@ footer{margin-top:64px;padding:22px 0 48px;border-top:1px solid rgba(163,182,190
 <li>SumUp, seulement si vous achetez l’offre complète.</li>
 </ul>
 <p>Certaines de ces entreprises sont américaines et peuvent traiter des données hors d’Europe, avec les garanties prévues par la loi européenne.</p>
+</section>
 
-<h2>Combien de temps</h2>
+<section class="fen" id="combien-de-tem">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>Combien de temps</h2>
 <p>Vos données restent en ligne tant que votre compte existe. Dans le jeu, le bouton « Supprimer le compte » efface l’adresse e-mail, le pseudo, les villes gardées en ligne et l’accès à l’offre complète. Les lignes d’achat sont gardées sans lien avec votre compte, le temps demandé par la loi pour la comptabilité.</p>
+</section>
 
-<h2>Vos droits</h2>
+<section class="fen" id="vos-droits">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>Vos droits</h2>
 <p>Vous pouvez demander à voir vos données, à les corriger, à les recevoir ou à les effacer. Le compte et les villes servent à fournir le service que vous demandez ; les achats sont gardés parce que la loi l’exige. Si une réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur cnil.fr.</p>
 <p>Vous avez moins de 15 ans ? Demandez à un parent avant de créer un compte.</p>
+</section>
 
-<h2>Nous écrire</h2>
+<section class="fen" id="nous-ecrire">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>Nous écrire</h2>
 <p>Pour toute question sur vos données : <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#108;&#117;&#99;&#97;&#106;&#100;&#111;&#48;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#108;&#117;&#99;&#97;&#106;&#100;&#111;&#48;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></p>
-</main>
+</section>
 <footer><p><a href="../">Retour à l’accueil</a></p></footer>
+</main>
+</div>
+<script>
+// un lien vers une partie repliée l'ouvre
+const va=()=>{const d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true};addEventListener('hashchange',va);va();
+</script>
 </body>
 </html>
