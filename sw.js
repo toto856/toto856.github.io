@@ -2,8 +2,10 @@
 // 1. au lancement, version.json est demandé au serveur : une version plus récente que la copie gardée est reçue et jouée tout de suite ;
 // 2. sans réseau, ou si le serveur tarde, la copie gardée s'ouvre ;
 // 3. une copie n'est gardée que complète et vérifiée (SHA-256), et c'est seulement alors que l'ancienne est supprimée.
-const V = '1.6.11-d2eae64d21', JEU = '9a441064e2', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
-const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
+// Le jeu est une page et des morceaux « jouer/m-<empreinte>.js ». Les morceaux sont dans une seule réserve : une nouvelle version ne reçoit que ceux qui ont changé.
+// La page est écrite en dernier : sa présence dans ge-jeu-<empreinte> veut dire que tout y est. Les copies d'avant la 1.7 tiennent en une seule page.
+const V = '1.7.0-3a844f4204', JEU = 'd14a3c3595', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
+const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', RESERVE = 'ge-morceaux', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
 const chemin = u => u.href.slice(ICI.length).split(/[?#]/)[0];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
@@ -27,7 +29,8 @@ self.addEventListener('fetch', e => {
   const p = chemin(u);
   if (p === 'version.json' || p === 'sw.js') return;
   if (p === 'jouer') return e.respondWith(Response.redirect(URLJEU + u.search, 302));
-  if (p === 'jouer/' || p === 'jouer/index.html') return e.respondWith(jeu(e, u));
+  if (p === 'jouer/' || p === 'jouer/index.html') return e.respondWith(jeu(u));
+  if (/^jouer\/m-\w+\.js$/.test(p)) return e.respondWith(morceau(q, u));
   if (p === '' || p === 'index.html') return e.respondWith(accueil(e));
   if (q.mode === 'navigate') return;
   e.respondWith(leger(e, u));
@@ -39,40 +42,59 @@ async function copies() {
   for (const nom of await caches.keys()) if (nom.startsWith(PRE)) { const r = await (await caches.open(nom)).match(URLJEU); if (r) L.push({ nom, r }); }
   return L;
 }
-async function seule(nom) { for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== nom) await caches.delete(k); }
+// ne garde que cette copie, et les morceaux dont elle a besoin
+async function seule(nom) {
+  for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== nom) await caches.delete(k);
+  const r = await (await caches.open(nom)).match(URLJEU), L = (r?.headers.get('x-morceaux') || '').split(' '), c = await caches.open(RESERVE);
+  for (const q of await c.keys()) if (!L.includes(q.url.split('/').pop())) await c.delete(q);
+}
+async function morceau(q, u) { return (await (await caches.open(RESERVE)).match(u.href)) || fetch(q); }
 
 // ce que le serveur propose maintenant ; null hors ligne ou s'il tarde
 async function enLigne(ms) {
   const a = new AbortController(), t = setTimeout(() => a.abort(), ms);
   try { const r = await fetch(new URL('version.json', ICI), { cache: 'no-store', signal: a.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(t); }
 }
-async function ranger(b, v) {
-  const s = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', b))));
-  if (s !== v.sha256) return false;
-  const nom = PRE + v.jeu;
-  await (await caches.open(nom)).put(URLJEU, new Response(b, { headers: { 'content-type': 'text/html; charset=utf-8' } }));
-  await seule(nom);
-  for (const c of await self.clients.matchAll({ includeUncontrolled: true })) c.postMessage({ jeu: v.jeu });
-  return true;
+const juste = async (b, sha) => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', b)))) === sha;
+// un fichier vérifié : ce que le navigateur vient de recevoir s'il l'a encore, sinon le serveur
+async function verifie(u, sha) {
+  for (const cache of ['force-cache', 'no-cache']) try { const r = await fetch(u, { cache }); if (r.ok) { const b = await r.arrayBuffer(); if (await juste(b, sha)) return b; } } catch {}
+  return null;
 }
-async function jeu(e, u) {
+const dire = async m => { for (const c of await self.clients.matchAll({ includeUncontrolled: true })) c.postMessage(m); };
+async function jeu(u) {
   const C = await copies(), ici = C.find(c => c.nom === PRE + JEU) || C[0];
   if (ici && u.searchParams.has('garde')) return ici.r;
   const v = await enLigne(ici ? 1800 : 12000), bon = v && C.find(c => c.nom === PRE + v.jeu);
   if (bon) return bon.r;
   if (!v && ici) return ici.r;
-  try {
-    const r = await fetch(URLJEU, { cache: 'no-cache' });
-    if (!r.ok) throw Error(r.status);
-    if (v) { const k = r.clone(); e.waitUntil(k.arrayBuffer().then(b => ranger(b, v)).catch(() => {})); }
-    return r;
-  } catch { return ici ? ici.r : new Response(SANS, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }); }
+  try { const r = await fetch(URLJEU, { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); return r; }
+  catch { return ici ? ici.r : new Response(SANS, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }); }
 }
-// demandé par le jeu une fois ouvert : garde la version du serveur si elle manque, sans la recevoir deux fois quand le navigateur l'a encore
-async function garder() {
+// demandé par le jeu une fois ouvert, ou par le bouton « Garder le jeu » : garde la version du serveur si elle manque ; une seule fois à la fois
+let encours = null;
+const garder = () => (encours ||= garde_().finally(() => (encours = null)));
+async function garde_() {
   const v = await enLigne(12000);
-  if (!v || (await copies()).some(c => c.nom === PRE + v.jeu)) return;
-  for (const cache of ['force-cache', 'no-cache']) try { const r = await fetch(URLJEU, { cache }); if (r.ok && (await ranger(await r.arrayBuffer(), v))) return; } catch {}
+  if (!v?.page || (await copies()).some(c => c.nom === PRE + v.jeu)) return dire({ jeu: v?.jeu || '', garde: !!v?.page });
+  const c = await caches.open(RESERVE), T = { headers: { 'content-type': 'text/javascript; charset=utf-8' } }, p = await verifie(URLJEU, v.page);
+  let n = p?.byteLength || 0, bon = !!p, k = 0;
+  const suite = async () => {
+    while (bon && k < v.morceaux.length) {
+      const [f, o, sha] = v.morceaux[k++], u = new URL('jouer/' + f, ICI).href;
+      if (!(await c.match(u))) { const b = await verifie(u, sha); if (!b) return void (bon = false); await c.put(u, new Response(b, T)); }
+      n += o;
+      await dire({ recu: n, total: v.octets });
+    }
+  };
+  try {
+    await Promise.all([suite(), suite(), suite()]);
+    if (!bon) throw 0;
+    const nom = PRE + v.jeu;
+    await (await caches.open(nom)).put(URLJEU, new Response(p, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-morceaux': v.morceaux.map(m => m[0]).join(' ') } }));
+    await seule(nom);
+    await dire({ jeu: v.jeu, garde: true });
+  } catch { await dire({ rate: 1 }); }
 }
 // la page d'accueil vient du serveur, et de la copie s'il ne répond pas
 async function accueil(e) {
