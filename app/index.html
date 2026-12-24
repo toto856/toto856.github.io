@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Application pour Mac, Grand Estuaire</title>
-<meta name="description" content="Télécharger Grand Estuaire pour Mac : le jeu entier, sans connexion, dans sa propre fenêtre.">
+<meta name="description" content="Télécharger Grand Estuaire pour Mac : le jeu entier, sans connexion, dans sa propre fenêtre."><link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0d1b24">
 <link rel="icon" href="../images/icone-48.png">
 <link rel="preload" as="font" type="font/woff2" href="../polices/barlow-condensed-600.woff2" crossorigin>
@@ -80,7 +80,7 @@ footer p{margin:4px 0 0}
 <div class="ville" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="../images/accueil-tel.webp"><img src="../images/accueil.webp" alt=""></picture></div>
 <div class="tout">
 <div class="cote"><a class="nom" href="../" aria-label="Grand Estuaire, accueil"><span>Grand</span><span>Estuaire</span></a>
-<nav aria-label="Dans cette page"><a href="#ouvrir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>La première ouverture</a><a href="#villes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Retrouver vos villes</a><a href="#plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg>Bon à savoir</a></nav></div>
+<nav aria-label="Dans cette page"><a href="#ouvrir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>La première ouverture</a><a href="#rapide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></svg>Sans aucun réglage</a><a href="#villes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg>Retrouver vos villes</a><a href="#plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg>Bon à savoir</a></nav></div>
 <main>
 <header class="fen">
 <h1>L’application pour Mac</h1>
@@ -88,18 +88,31 @@ footer p{margin:4px 0 0}
 <p><button class="bouton" id="b" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>Télécharger pour Mac, 144 Mo</span></button></p>
 <div class="barre" id="r" hidden><i></i></div>
 <p class="gris" id="e" role="status">Pour un Mac à puce Apple (M1 ou plus récent), avec macOS 13 ou plus récent.</p>
+<p>Vous ne voulez toucher à aucun réglage du Mac ? <a href="#rapide">Installez-le depuis votre navigateur</a>.</p>
 <noscript><p>Pour télécharger l’application, activez JavaScript dans votre navigateur.</p></noscript>
 </header>
 
 <section class="fen" id="ouvrir">
 <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>La première ouverture</h2>
-<p>L’application n’est pas enregistrée chez Apple : macOS la bloque au premier lancement et demande votre accord. C’est à faire une seule fois.</p>
-<ol>
-<li>Ouvrez le dossier Téléchargements et faites glisser <b>Grand Estuaire</b> dans le dossier Applications. Si vous voyez un fichier .zip, ouvrez-le d’abord.</li>
-<li>Ouvrez <b>Grand Estuaire</b>. Un message dit que l’application n’a pas été ouverte : cliquez sur <b>Terminé</b>, pas sur la corbeille.</li>
-<li>Ouvrez <b>Réglages Système</b>, puis <b>Confidentialité et sécurité</b>, et descendez jusqu’à <b>Sécurité</b>.</li>
-<li>À côté de « Grand Estuaire », cliquez sur <b>Ouvrir quand même</b>, puis confirmez avec votre mot de passe ou Touch ID.</li>
+<p>L’application n’est pas enregistrée chez Apple : votre Mac la bloque la première fois et demande votre accord. C’est à faire une seule fois.</p>
+<ol class="pas">
+<li><div><h3>Ouvrez « Grand Estuaire »</h3><p>L’application est dans votre dossier Téléchargements. Si vous voyez un fichier .zip, ouvrez-le d’abord. Votre Mac affiche alors ce message : cliquez sur <b>Terminé</b>, pas sur la corbeille.</p></div>
+<div class="mac" role="img" aria-label="Message du Mac : élément « Grand Estuaire » non ouvert. Le bouton à choisir est Terminé."><b>Élément « Grand Estuaire » non ouvert</b><small>Apple n’a pas pu confirmer que « Grand Estuaire » ne contenait pas de logiciel malveillant…</small><i>Placer dans la corbeille</i><i class="oui">Terminé</i></div></li>
+<li><div><h3>Allez droit au bon réglage</h3><p><a class="bouton" id="reg" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg>Ouvrir les réglages du Mac</a></p><p class="gris">Si le navigateur demande la permission, acceptez. Si rien ne s’ouvre : menu Pomme, Réglages Système, puis Confidentialité et sécurité.</p></div></li>
+<li><div><h3>Donnez votre accord</h3><p>Dans la page qui s’ouvre, descendez jusqu’à <b>Sécurité</b>. À côté de « Grand Estuaire », cliquez sur <b>Ouvrir quand même</b>, puis confirmez avec votre mot de passe ou Touch ID.</p></div>
+<div class="mac ligne" role="img" aria-label="Réglages du Mac, partie Sécurité : « Grand Estuaire » a été bloqué. Le bouton à choisir est Ouvrir quand même."><b>Sécurité</b><small>« Grand Estuaire » a été bloqué pour protéger votre Mac.</small><i class="oui">Ouvrir quand même</i></div></li>
 </ol>
+<p>Le jeu s’ouvre. Glissez l’application dans votre dossier Applications pour la retrouver facilement : ensuite, un double-clic suffit. Ne la téléchargez pas une deuxième fois. Les nouvelles versions arrivent toutes seules, et chaque nouvelle copie redemanderait votre accord.</p>
+</section>
+
+<section class="fen" id="rapide">
+<h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></svg>Sans aucun réglage</h2>
+<p>Votre navigateur sait aussi installer le jeu lui-même : une icône, une fenêtre à part, et pas de message de sécurité. Une fois reçu, le jeu marche sans internet.</p>
+<p id="qp" hidden><button class="bouton" id="qi" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>Installer le jeu avec ce navigateur</span></button></p>
+<ul>
+<li><b>Safari</b> (macOS 14 ou plus récent) : ouvrez <a href="../jouer/">le jeu</a>, puis, dans la barre de menus, Fichier et <b>Ajouter au Dock</b>. Cette installation garde ses propres villes : connectez-vous avec le même compte pour retrouver les vôtres.</li>
+<li><b>Chrome ou Edge</b>, sur Mac ou Windows : ouvrez <a href="../jouer/">le jeu</a>, puis cliquez sur l’icône d’installation, à droite dans la barre d’adresse. Vos villes de ce navigateur y sont déjà.</li>
+</ul>
 </section>
 
 <section class="fen" id="villes">
@@ -125,6 +138,17 @@ button.bouton{border:0;font:600 17px/1.3 Barlow,sans-serif;cursor:pointer}
 button.bouton:disabled{cursor:default;filter:saturate(.35) brightness(.8)}
 .barre{height:8px;max-width:420px;margin:0 0 12px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
 .barre i{display:block;height:100%;width:0;background:var(--jaune)}
+.pas{list-style:none;counter-reset:p;padding:0;max-width:none;display:grid;gap:12px;margin:0 0 14px}
+.pas li{counter-increment:p;position:relative;display:grid;gap:14px 26px;margin:0;padding:16px 18px 16px 66px;border:1px solid var(--trait);border-radius:10px;background:rgba(255,255,255,.05)}
+.pas li::before{content:counter(p);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--jaune);color:var(--nuit);font:600 22px/32px 'Barlow Condensed',sans-serif;text-align:center}
+.pas h3{margin:3px 0 6px}
+.pas p:last-child{margin-bottom:0}
+.mac{align-self:center;justify-self:start;display:grid;gap:7px;width:min(270px,100%);padding:16px;border-radius:18px;background:#1d1f21;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.4);font:400 13px/1.35 system-ui,sans-serif;color:#e9e9ea}
+.mac small{font-size:12px;color:#b4b6b9}
+.mac i{font-style:normal;text-align:center;padding:6px 10px;border-radius:20px;background:#3a3c3f;color:#b4b6b9}
+.mac i.oui{color:#fff;font-weight:600;outline:3px solid var(--jaune);outline-offset:2px;margin-top:3px}
+@media (min-width:720px){.pas li:has(.mac){grid-template-columns:minmax(0,1fr) 270px}}
+@media (max-width:520px){.pas li{padding:56px 16px 16px}}
 </style>
 <script>
 // l'application arrive en morceaux (l'hébergeur refuse les fichiers de plus de 25 Mo), chacun est vérifié, puis le navigateur enregistre un seul fichier
@@ -146,6 +170,8 @@ button.bouton:disabled{cursor:default;filter:saturate(.35) brightness(.8)}
     }
   }
   const enregistre = () => { const a = document.createElement('a'); a.href = garde; a.download = 'Grand-Estuaire-Mac.zip'; document.body.append(a); a.click(); a.remove(); };
+  // Chrome et Edge proposent d'installer la page : le bouton n'apparaît que là où il marche
+  addEventListener('beforeinstallprompt', x => { x.preventDefault(); const q = $('qp'); q.hidden = false; $('qi').onclick = () => { q.hidden = true; x.prompt(); }; });
   b.onclick = async () => {
     if (garde) return enregistre();
     b.disabled = true; r.hidden = false; t.textContent = 'Téléchargement en cours'; avance(0);
@@ -153,7 +179,7 @@ button.bouton:disabled{cursor:default;filter:saturate(.35) brightness(.8)}
       const P = []; let fait = 0;
       for (const m of L) { P.push(await morceau(m, n => avance(fait + n))); fait += m[1]; }
       garde = URL.createObjectURL(new Blob(P, { type: 'application/zip' })); enregistre();
-      t.textContent = 'Enregistrer encore une fois'; e.textContent = 'L’application est dans votre dossier Téléchargements. Suivez les quatre étapes ci-dessous pour la première ouverture.';
+      t.textContent = 'Enregistrer encore une fois'; e.textContent = 'L’application est dans votre dossier Téléchargements. Suivez les trois étapes ci-dessous pour la première ouverture.'; $('ouvrir').scrollIntoView();
     } catch { t.textContent = nom; e.textContent = 'Le téléchargement s’est arrêté. Vérifiez la connexion et réessayez.'; }
     b.disabled = false; r.hidden = true;
   };
