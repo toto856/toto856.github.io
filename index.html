@@ -45,6 +45,7 @@ a{color:inherit;text-decoration-color:var(--jaune);text-decoration-thickness:2px
 .jouer,button{display:inline-flex;align-items:center;justify-content:center;font:600 18px/1.2 Barlow,sans-serif;border:0;border-radius:8px;cursor:pointer;text-decoration:none;min-height:48px;padding:12px 22px}
 .jouer{background:var(--jaune);color:var(--nuit);font-size:24px;min-height:64px;padding:16px 44px}
 .jouer:hover{filter:brightness(1.08)}
+.appli{display:inline-flex;align-items:center;min-height:48px;margin-left:26px;font-weight:600;font-size:19px}
 button{background:rgba(255,255,255,.1);color:var(--encre)}
 button:hover{background:rgba(255,255,255,.17)}
 button:disabled{cursor:default;opacity:.75}
@@ -126,6 +127,7 @@ footer p{max-width:90ch}
   .titre{padding-top:24px;padding-bottom:0}
   .titre h1{margin-top:-1.35em}
   .jouer{width:100%}
+  .appli{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -140,7 +142,7 @@ footer p{max-width:90ch}
   <div class="titre">
     <h1><span>Grand</span><span>Estuaire</span></h1>
     <p>Construire une ville à hauteur de rue</p>
-    <a class="jouer" href="jouer/">Jouer</a>
+    <a class="jouer" href="jouer/">Jouer</a><a class="appli" href="app/">Télécharger pour Mac</a>
     <small>Dans le navigateur, gratuit, compte facultatif. 31 Mo au plus la première fois, ensuite même sans connexion.</small>
   </div>
 </header>
@@ -232,7 +234,7 @@ footer p{max-width:90ch}
   <div class="tete"><h2>Installer, jouer sans connexion</h2><p>Une fois reçu, le jeu reste sur l’appareil ; quand une nouvelle version paraît, elle remplace l’ancienne au premier lancement fait avec une connexion.</p></div>
   <dl class="liste">
     <div><dt>iPhone et iPad</dt><dd>Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Le jeu s’ouvre alors sans les barres du navigateur. Cette application garde ses propres villes, séparées de celles de Safari : installez-la avant de commencer.</dd></div>
-    <div><dt>Mac</dt><dd>Dans Safari, menu Fichier, « Ajouter au Dock ». Dans Chrome ou Edge, l’icône d’installation se trouve à droite de la barre d’adresse.</dd></div>
+    <div><dt>Mac</dt><dd><a href="app/">Téléchargez l’application</a> : le jeu entier, gardé sur l’ordinateur. Sans rien télécharger : dans Safari, menu Fichier, « Ajouter au Dock ». Dans Chrome ou Edge, l’icône d’installation se trouve à droite de la barre d’adresse.</dd></div>
   </dl>
   <div class="garder" id="garder" hidden><button type="button" id="gb">Garder le jeu sur cet appareil</button><progress id="gp" max="1" value="0" hidden></progress><span id="gt" class="gris" role="status"></span><button type="button" id="gi" hidden>Installer l’application</button></div>
 </section>
@@ -259,7 +261,7 @@ footer p{max-width:90ch}
   <a class="jouer" href="jouer/">Jouer</a>
 </section>
 </main>
-<footer><p>Grand Estuaire, version 1.7.4. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
+<footer><p>Grand Estuaire, version 1.7.5. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
 <script>
 (() => {
   const SW = navigator.serviceWorker, $ = i => document.getElementById(i);

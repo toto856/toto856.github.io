@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retour au jeu, Grand Estuaire</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d2330">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d2330;color:#eef2f0;font:18px/1.5 system-ui,sans-serif}div{width:min(460px,84vw)}h1{font-size:clamp(34px,7vw,52px);line-height:1;margin:0 0 14px}p{color:#a9bbc2;margin:0 0 24px}a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:#f3b229;color:#1d1503;font-weight:600;text-decoration:none}</style></head>
+<body><div><h1 id="t">Retour au jeu</h1><p id="p">Grand Estuaire va s’ouvrir. Si rien ne se passe, cliquez ici.</p><a id="a" href="grandestuaire://retour">Ouvrir Grand Estuaire</a></div>
+<script>
+// la connexion demandée par l'application se termine dans l'application : cette page lui transmet la réponse, et ne la garde pas
+(function () {
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), r = new URLSearchParams();
+  ['code', 'error', 'error_code', 'error_description'].forEach(function (k) { var v = q.get(k) || h.get(k); if (v && v.length < 800) r.set(k, v); });
+  history.replaceState(null, '', location.pathname);
+  var a = document.getElementById('a'), l = 'grandestuaire://retour' + (String(r) ? '?' + r : '');
+  a.href = l;
+  if (r.get('error')) { document.getElementById('t').textContent = 'Connexion annulée'; document.getElementById('p').textContent = 'Revenez au jeu pour réessayer.'; }
+  if (String(r)) location.href = l;
+})();
+</script></body></html>

@@ -4,7 +4,7 @@
 // 3. une copie n'est gardée que complète et vérifiée (SHA-256), et c'est seulement alors que l'ancienne est supprimée.
 // Le jeu est une page et des morceaux « jouer/m-<empreinte>.js ». Les morceaux sont dans une seule réserve : une nouvelle version ne reçoit que ceux qui ont changé.
 // La page est écrite en dernier : sa présence dans ge-jeu-<empreinte> veut dire que tout y est. Les copies d'avant la 1.7 tiennent en une seule page.
-const V = '1.7.4-9d78c6288b', JEU = '7a8a3df5a2', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
+const V = '1.7.5-4b479c0644', JEU = '6982c9628c', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
 const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', RESERVE = 'ge-morceaux', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
 const chemin = u => u.href.slice(ICI.length).split(/[?#]/)[0];
 
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   if (p === 'jouer/' || p === 'jouer/index.html') return e.respondWith(jeu(u));
   if (/^jouer\/m-\w+\.js$/.test(p)) return e.respondWith(morceau(q, u));
   if (p === '' || p === 'index.html') return e.respondWith(accueil(e));
-  if (q.mode === 'navigate') return;
+  if (q.mode === 'navigate' || p.startsWith('app/')) return; // l'application à télécharger n'est pas gardée par le navigateur
   e.respondWith(leger(e, u));
 });
 
