@@ -51,9 +51,10 @@ button:hover{background:rgba(255,255,255,.17)}
 button:disabled{cursor:default;opacity:.75}
 
 .une{position:relative;display:grid;min-height:max(600px,100svh);align-items:end;background:var(--eau);overflow:hidden}
-.une picture,.une picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.une::after{content:'';position:absolute;inset:0;background:radial-gradient(74% 78% at 0 100%,rgba(8,22,32,.9) 0,rgba(8,22,32,.62) 45%,rgba(8,22,32,0) 100%)}
-.une nav{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:var(--bord);display:flex;gap:26px;color:#10212b;font-weight:600}
+.une picture,.une picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+.une::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,14,19,.94),rgba(6,14,19,.8) 24%,rgba(6,14,19,.34) 46%,transparent 62%),linear-gradient(rgba(6,14,19,.6),transparent 20%)}
+.illu{position:absolute;z-index:1;right:var(--bord);bottom:14px;margin:0;font-size:14px;color:rgba(238,242,240,.72)}
+.une nav{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));right:var(--bord);display:flex;gap:26px;color:#fff;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .une nav a{text-decoration:none;padding:8px 0}
 .une nav a:hover{text-decoration:underline;text-decoration-color:currentColor}
 .titre{position:relative;z-index:1;padding:0 var(--bord) clamp(28px,6vh,64px)}
@@ -121,8 +122,9 @@ footer p{max-width:90ch}
   .une nav{display:none}
   .une{min-height:0;align-items:start;background:var(--fond)}
   .une picture{position:relative;display:block;height:min(62svh,120vw)}
-  .une picture img{object-position:50% 40%}
+  .une picture img{object-position:50% 60%}
   .une::after{display:none}
+  .illu{top:max(12px,env(safe-area-inset-top));bottom:auto;text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .une picture::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(rgba(13,27,36,0),var(--fond))}
   .titre{padding-top:24px;padding-bottom:0}
   .titre h1{margin-top:-1.35em}
@@ -135,21 +137,22 @@ footer p{max-width:90ch}
 <body>
 <header class="une">
   <picture>
-    <source media="(max-width:819px)" srcset="images/accueil-tel.webp" width="770" height="1024">
-    <img src="images/accueil.webp" width="1920" height="1080" alt="Valrive-sur-Estuaire vue du ciel : les quais, un pont, des immeubles anciens et des tours, un soir d’automne" fetchpriority="high">
+    <source media="(max-width:819px)" srcset="images/accueil-tel.webp" width="900" height="1200">
+    <img src="images/accueil.webp" width="1920" height="1080" alt="Une rue de ville le soir, après la pluie : immeubles de brique et de pierre, voitures garées, un café-librairie éclairé et ses reflets sur la chaussée" fetchpriority="high">
   </picture>
   <nav aria-label="Dans la page"><a href="#mondes">Les mondes</a><a href="#faire">Le jeu</a><a href="#commandes">Commandes</a><a href="#installer">Installer</a></nav>
   <div class="titre">
     <h1><span>Grand</span><span>Estuaire</span></h1>
     <p>Construire une ville à hauteur de rue</p>
     <a class="jouer" href="jouer/">Jouer</a><a class="appli" href="app/">Télécharger pour Mac</a>
-    <small>Dans le navigateur, gratuit, compte facultatif. 31 Mo au plus la première fois, ensuite même sans connexion.</small>
+    <small>Dans le navigateur, gratuit, compte facultatif. 32 Mo au plus la première fois, ensuite même sans connexion.</small>
   </div>
+  <p class="illu">Image d’illustration</p>
 </header>
 
 <main>
 <section id="mondes">
-  <div class="tete"><h2>Huit mondes</h2><p>Chacun a son relief, son climat et ses façades. On y fonde sa ville sur un terrain vierge, ou on ouvre celle qui y est déjà bâtie : toutes les images de cette page viennent du jeu.</p></div>
+  <div class="tete"><h2>Huit mondes</h2><p>Chacun a son relief, son climat et ses façades. On y fonde sa ville sur un terrain vierge, ou on ouvre celle qui y est déjà bâtie : les images qui suivent sont prises dans le jeu.</p></div>
   <div class="mondes">
     <figure><img src="images/rives.webp" srcset="images/rives-720.webp 720w, images/rives.webp 1280w" sizes="(min-width:820px) 55vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Valrive-sur-Estuaire, dans le monde Les Deux Rives"><figcaption><h3>Les Deux Rives</h3><p>Un fleuve de 350 à 700 m se divise autour d'une île basse. Gare désaffectée et entrepôts au nord, coteau planté de vignes au sud, la mer à l'est. <b>Valrive-sur-Estuaire</b> y est déjà bâtie. Climat océanique tempéré.</p></figcaption></figure>
     <figure><img src="images/aiguilles.webp" srcset="images/aiguilles-720.webp 720w, images/aiguilles.webp 1280w" sizes="(min-width:820px) 55vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Castelroc-sur-Mer, dans le monde Côte des Aiguilles"><figcaption><h3>Côte des Aiguilles</h3><p>Une baie méditerranéenne : calanques claires, pins tordus, corniches et pentes brutales. Le premier quartier se pose sur deux terrasses naturelles. <b>Castelroc-sur-Mer</b> y est déjà bâtie. Climat méditerranéen.</p></figcaption></figure>
@@ -261,7 +264,7 @@ footer p{max-width:90ch}
   <a class="jouer" href="jouer/">Jouer</a>
 </section>
 </main>
-<footer><p>Grand Estuaire, version 1.7.5. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
+<footer><p>Grand Estuaire, version 1.7.6. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
 <script>
 (() => {
   const SW = navigator.serviceWorker, $ = i => document.getElementById(i);
@@ -269,7 +272,7 @@ footer p{max-width:90ch}
   const dire = t => ($('gt').textContent = t);
   // copie complète et vérifiée déjà gardée ?
   const copie = async () => { for (const k of await caches.keys()) if (k.startsWith('ge-jeu-') && (await (await caches.open(k)).match(new URL('jouer/', location.href.split(/[?#]/)[0]).href))) return k.slice(7); };
-  const etat = async () => { const k = await copie(); $('gb').hidden = !!k; dire(k ? 'Le jeu est sur cet appareil : il s’ouvre même sans connexion.' : '31 Mo au plus, à recevoir une fois.'); return k; };
+  const etat = async () => { const k = await copie(); $('gb').hidden = !!k; dire(k ? 'Le jeu est sur cet appareil : il s’ouvre même sans connexion.' : '32 Mo au plus, à recevoir une fois.'); return k; };
   addEventListener('load', async () => {
     try { await SW.register('sw.js', { updateViaCache: 'none' }); } catch { return; }
     await SW.ready;
