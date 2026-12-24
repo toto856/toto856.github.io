@@ -4,7 +4,7 @@
 // 3. une copie n'est gardée que complète et vérifiée (SHA-256), et c'est seulement alors que l'ancienne est supprimée.
 // Le jeu est une page et des morceaux « jouer/m-<empreinte>.js ». Les morceaux sont dans une seule réserve : une nouvelle version ne reçoit que ceux qui ont changé.
 // La page est écrite en dernier : sa présence dans ge-jeu-<empreinte> veut dire que tout y est. Les copies d'avant la 1.7 tiennent en une seule page.
-const V = '1.7.7-fb447126ab', JEU = 'dde8ff3383', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
+const V = '1.8.0-fff1dd9a81', JEU = 'c2af8967ab', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
 const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', RESERVE = 'ge-morceaux', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
 const chemin = u => u.href.slice(ICI.length).split(/[?#]/)[0];
 
@@ -31,6 +31,7 @@ self.addEventListener('fetch', e => {
   if (p === 'jouer') return e.respondWith(Response.redirect(URLJEU + u.search, 302));
   if (p === 'jouer/' || p === 'jouer/index.html') return e.respondWith(jeu(u));
   if (/^jouer\/m-\w+\.js$/.test(p)) return e.respondWith(morceau(q, u));
+  if (/^jouer\/ultra-[\w-]+\.js$/.test(p)) return e.respondWith(paquet(e, u));
   if (p === '' || p === 'index.html') return e.respondWith(accueil(e));
   if (q.mode === 'navigate' || p.startsWith('app/')) return; // l'application à télécharger n'est pas gardée par le navigateur
   e.respondWith(leger(e, u));
@@ -49,6 +50,14 @@ async function seule(nom) {
   for (const q of await c.keys()) if (!L.includes(q.url.split('/').pop())) await c.delete(q);
 }
 async function morceau(q, u) { return (await (await caches.open(RESERVE)).match(u.href)) || fetch(q); }
+// images du mode ultra réaliste : reçues seulement si ce mode est choisi, puis gardées avec les morceaux
+async function paquet(e, u) {
+  const c = await caches.open(RESERVE), r = await c.match(u.href);
+  if (r) return r;
+  const n = await fetch(e.request);
+  if (n.ok) e.waitUntil(c.put(u.href, n.clone()).catch(() => {}));
+  return n;
+}
 
 // ce que le serveur propose maintenant ; null hors ligne ou s'il tarde
 async function enLigne(ms) {
@@ -91,7 +100,7 @@ async function garde_() {
     await Promise.all([suite(), suite(), suite()]);
     if (!bon) throw 0;
     const nom = PRE + v.jeu;
-    await (await caches.open(nom)).put(URLJEU, new Response(p, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-morceaux': v.morceaux.map(m => m[0]).join(' ') } }));
+    await (await caches.open(nom)).put(URLJEU, new Response(p, { headers: { 'content-type': 'text/html; charset=utf-8', 'x-morceaux': [...v.morceaux, ...(v.paquets || [])].map(m => m[0]).join(' ') } }));
     await seule(nom);
     await dire({ jeu: v.jeu, garde: true });
   } catch { await dire({ rate: 1 }); }
