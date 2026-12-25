@@ -4,7 +4,7 @@
 // 3. une copie n'est gardée que complète et vérifiée (SHA-256), et c'est seulement alors que l'ancienne est supprimée.
 // Le jeu est une page et des morceaux « jouer/m-<empreinte>.js ». Les morceaux sont dans une seule réserve : une nouvelle version ne reçoit que ceux qui ont changé.
 // La page est écrite en dernier : sa présence dans ge-jeu-<empreinte> veut dire que tout y est. Les copies d'avant la 1.7 tiennent en une seule page.
-const V = '1.8.2-df1048125b', JEU = 'd547203682', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
+const V = '1.9.0-b984026477', JEU = 'e6a54638b4', LEGER = ["./","manifest.webmanifest","polices/barlow-400.woff2","polices/barlow-600.woff2","polices/barlow-condensed-600.woff2","images/accueil-tel.webp","images/aiguilles-720.webp","images/archipel-720.webp","images/dunes-720.webp","images/forges-720.webp","images/icone-180.png","images/icone-192.png","images/icone-48.png","images/interface-720.webp","images/lacs-720.webp","images/nord-720.webp","images/plaine-720.webp","images/rives-720.webp","images/rue-720.webp"];
 const PAGE = 'ge-page-' + V, PRE = 'ge-jeu-', RESERVE = 'ge-morceaux', ICI = self.registration.scope, URLJEU = new URL('jouer/', ICI).href;
 const chemin = u => u.href.slice(ICI.length).split(/[?#]/)[0];
 
