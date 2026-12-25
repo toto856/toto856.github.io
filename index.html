@@ -145,7 +145,7 @@ footer p{max-width:90ch}
     <h1><span>Grand</span><span>Estuaire</span></h1>
     <p>Construire une ville à hauteur de rue</p>
     <a class="jouer" href="jouer/">Jouer</a><a class="appli" href="app/">Télécharger pour Mac</a>
-    <small>Dans le navigateur, gratuit, compte facultatif. 33 Mo au plus la première fois, ensuite même sans connexion.</small>
+    <small>Dans le navigateur, gratuit, compte facultatif. 34 Mo au plus la première fois, ensuite même sans connexion.</small>
   </div>
   <p class="illu">Image d’illustration</p>
 </header>
@@ -267,7 +267,7 @@ footer p{max-width:90ch}
   <a class="jouer" href="jouer/">Jouer</a>
 </section>
 </main>
-<footer><p>Grand Estuaire, version 1.11.0. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
+<footer><p>Grand Estuaire, version 1.12.0. Compte facultatif. Ni publicité, ni mesure d’audience. <a href="confidentialite/">Vos données</a>. <a href="conditions/">Conditions de vente et mentions légales</a>. Lettres : Barlow, sous licence SIL Open Font.</p></footer>
 <script>
 (() => {
   const SW = navigator.serviceWorker, $ = i => document.getElementById(i);
@@ -275,7 +275,7 @@ footer p{max-width:90ch}
   const dire = t => ($('gt').textContent = t);
   // copie complète et vérifiée déjà gardée ?
   const copie = async () => { for (const k of await caches.keys()) if (k.startsWith('ge-jeu-') && (await (await caches.open(k)).match(new URL('jouer/', location.href.split(/[?#]/)[0]).href))) return k.slice(7); };
-  const etat = async () => { const k = await copie(); $('gb').hidden = !!k; dire(k ? 'Le jeu est sur cet appareil : il s’ouvre même sans connexion.' : '33 Mo au plus, à recevoir une fois.'); return k; };
+  const etat = async () => { const k = await copie(); $('gb').hidden = !!k; dire(k ? 'Le jeu est sur cet appareil : il s’ouvre même sans connexion.' : '34 Mo au plus, à recevoir une fois.'); return k; };
   addEventListener('load', async () => {
     try { await SW.register('sw.js', { updateViaCache: 'none' }); } catch { return; }
     await SW.ready;
